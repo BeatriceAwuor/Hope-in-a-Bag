@@ -2273,3 +2273,39 @@ h4 {
         background: white;
     }
 }
+
+@media (max-width: 768px) {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: relative !important;
+        color: #000000 !important;
+        background: #ffffff !important;
+        font-size: 35px !important;
+        width: 50px !important;
+        height: 50px !important;
+        z-index: 99999 !important;
+        border: 1px solid #cccccc !important;
+    }
+/* TEMPORARY NAVBAR RESTORE */
+.header {
+    display: block !important;
+    background: #ffffff !important;
+}
+
+.navbar {
+    display: block !important;
+    background: #ffffff !important;
+}
+
+.nav-container {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.menu-toggle {
+    display: none;
+}
+
