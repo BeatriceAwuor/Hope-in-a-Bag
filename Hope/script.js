@@ -1,164 +1,163 @@
 
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', function(e) {
-    e.preventDefault();
+document.addEventListener("DOMContentLoaded", function () {
 
-    const target = document.querySelector(this.getAttribute('href'));
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
 
-    if(target){
-      target.scrollIntoView({
-        behavior: 'smooth'
-      });
-    }
-  });
-});
-const amounts = document.querySelectorAll(".amount");
-amounts.forEach(btn=>{
-btn.addEventListener("click",()=>{
-amounts.forEach(b=>b.classList.remove("active"));
-btn.classList.add("active");
-});
-});
+    if (!menuToggle || !navLinks) return;
 
-const images = document.querySelectorAll(".gallery-img");
-const lightbox = document.getElementById("lightbox");
-const lightboxImg = document.getElementById("lightbox-img");
-
-images.forEach(img=>{
-img.addEventListener("click", ()=>{
-lightbox.style.display="flex";
-lightboxImg.src = img.src;
-});
-});
-
-lightbox.addEventListener("click", ()=>{
-lightbox.style.display="none";
-});
-
-const amountButtons = document.querySelectorAll(".amount-btn");
-const customAmount = document.getElementById("customAmount");
-const donateButton = document.getElementById("donateButton");
-
-let selectedAmount = 0;
-
-
-
-amountButtons.forEach(button => {
-
-button.addEventListener("click", () => {
-
-amountButtons.forEach(btn => btn.classList.remove("active"));
-
-button.classList.add("active");
-
-selectedAmount = button.getAttribute("data-amount");
-
-customAmount.value = "";
-
-});
-
-})
-
-customAmount.addEventListener("input", () => {
-
-amountButtons.forEach(btn => btn.classList.remove("active"));
-
-selectedAmount = customAmount.value;
-
-});
-
-
-donateButton.addEventListener("click", () => {
-
-if(selectedAmount <= 0){
-
-alert("Please select or enter a donation amount.");
-
-}else{
-
-alert("Thank you for donating $" + selectedAmount);
-
-}
-
-});
-
-  // Close the menu after clicking a navigation link
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', function () {
-      navLinks.classList.remove('active');
-      menuToggle.setAttribute('aria-expanded', 'false');
-    });
-  });
-}
-document.addEventListener('DOMContentLoaded', function() {
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.querySelector('.nav-links');
-    const icon = menuToggle.querySelector('i');
-
-    // Toggle menu on click
-    menuToggle.addEventListener('click', function(e) {
+    menuToggle.addEventListener("click", function (e) {
         e.stopPropagation();
-        navLinks.classList.toggle('active');
-        
-        // Change icon to X when open
-        if (navLinks.classList.contains('active')) {
-            icon.classList.remove('fa-bars');
-            icon.classList.add('fa-xmark');
-        } else {
-            icon.classList.remove('fa-xmark');
-            icon.classList.add('fa-bars');
-        }
+
+        navLinks.classList.toggle("active");
+
+        const isOpen = navLinks.classList.contains("active");
+
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+        menuToggle.setAttribute("aria-expanded", isOpen);
+
     });
 
-    // Close menu when clicking a link
-    document.querySelectorAll('.nav-links a').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
-            icon.classList.remove('fa-xmark');
-            icon.classList.add('fa-bars');
+    // Close menu when a link is clicked
+    navLinks.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", function () {
+
+            navLinks.classList.remove("active");
+            menuToggle.textContent = "☰";
+            menuToggle.setAttribute("aria-expanded", "false");
+
         });
     });
 
     // Close menu when clicking outside
-    document.addEventListener('click', function(e) {
-        if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
-            navLinks.classList.remove('active');
-            icon.classList.remove('fa-xmark');
-            icon.classList.add('fa-bars');
+    document.addEventListener("click", function (e) {
+
+        if (
+            !navLinks.contains(e.target) &&
+            !menuToggle.contains(e.target)
+        ) {
+            navLinks.classList.remove("active");
+            menuToggle.textContent = "☰";
+            menuToggle.setAttribute("aria-expanded", "false");
         }
+
     });
+
 });
 
-const menuToggle = document.getElementById("menu-toggle");
-const navbar = document.getElementById("navbar");
 
-// Open and close mobile menu
-menuToggle.addEventListener("click", function () {
 
-    navbar.classList.toggle("active");
+    // =====================================
+    // 2. AMOUNT BUTTONS
+    // =====================================
 
-    const isOpen = navbar.classList.contains("active");
+    const amounts = document.querySelectorAll(".amount");
 
-    menuToggle.textContent = isOpen ? "✕" : "☰";
+    amounts.forEach(btn => {
 
-    menuToggle.setAttribute("aria-expanded", isOpen);
+        btn.addEventListener("click", () => {
 
-    menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation menu" : "Open navigation menu"
-    );
-});
+            amounts.forEach(b => b.classList.remove("active"));
 
-// Close menu when a link is clicked
-document.querySelectorAll(".navbar a").forEach(link => {
-    link.addEventListener("click", function () {
-        navbar.classList.remove("active");
-        menuToggle.textContent = "☰";
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
+            btn.classList.add("active");
+
+        });
+
     });
+
+
+    // =====================================
+    // 3. GALLERY LIGHTBOX
+    // =====================================
+
+    const images = document.querySelectorAll(".gallery-img");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+
+    if (lightbox && lightboxImg) {
+
+        images.forEach(img => {
+
+            img.addEventListener("click", () => {
+
+                lightbox.style.display = "flex";
+                lightboxImg.src = img.src;
+
+            });
+
+        });
+
+        lightbox.addEventListener("click", () => {
+
+            lightbox.style.display = "none";
+
+        });
+
+    }
+
+
+    // =====================================
+    // 4. DONATION AMOUNT SELECTION
+    // =====================================
+
+    const amountButtons = document.querySelectorAll(".amount-btn");
+    const customAmount = document.getElementById("customAmount");
+    const donateButton = document.getElementById("donateButton");
+
+    let selectedAmount = 0;
+
+    amountButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            amountButtons.forEach(btn =>
+                btn.classList.remove("active")
+            );
+
+            button.classList.add("active");
+
+            selectedAmount = Number(
+                button.getAttribute("data-amount")
+            );
+
+            if (customAmount) {
+                customAmount.value = "";
+            }
+
+        });
+
+    });
+
+    if (customAmount) {
+
+        customAmount.addEventListener("input", () => {
+
+            amountButtons.forEach(btn =>
+                btn.classList.remove("active")
+            );
+
+            selectedAmount = Number(customAmount.value);
+
+        });
+
+    }
+
+    if (donateButton) {
+
+        donateButton.addEventListener("click", () => {
+
+            if (selectedAmount <= 0 || !Number.isFinite(selectedAmount)) {
+
+                alert("Please select or enter a donation amount.");
+
+            } else {
+
+                alert("Thank you for donating $" + selectedAmount);
+
+            }
+
+        });
+
+    }
+
 });
-
-
-
-
