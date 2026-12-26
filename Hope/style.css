@@ -2164,36 +2164,112 @@ h4 {
   }
 }
 
-/* MOBILE MENU FIX */
-@media (max-width: 900px) {
-  .nav-links {
-    position: fixed;
-    top: 70px;
-    left: 0;
-    width: 100%;
-    background: #fff;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 20px;
-    gap: 15px;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-    transform: translateX(-100%);
-    transition: transform 0.3s ease;
-    z-index: 9999;
-    height: calc(100vh - 70px);
-    overflow-y: auto;
-  }
-  .nav-links.active {
+
+
+
+/* Navigation bar */
+.header {
     display: flex;
-    transform: translateX(0);
-  }
-  .menu-toggle {
-    display: block;
-    cursor: pointer;
-    background: transparent;
-    border: none;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 7%;
+    background: #ffffff;
+    position: relative;
+    z-index: 1000;
+}
+
+.logo {
+    color: #111827;
     font-size: 25px;
-    color: white;
-    z-index: 10000;
-  }
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.navbar {
+    display: flex;
+    gap: 30px;
+}
+
+.navbar a {
+    color: #111827;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #38bdf8;
+}
+
+/* Hamburger button */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #111827;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navbar {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #ffffff;
+        padding: 20px 0;
+        gap: 0;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    }
+
+    .navbar.active {
+        display: flex;
+    }
+
+    .navbar a {
+        color: #111827;
+        padding: 15px 7%;
+        border-top: 1px solid #eeeeee;
+    }
+}
+
+/* Force mobile hamburger menu to show */
+@media screen and (max-width: 768px) {
+
+    .header {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .menu-toggle {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        color: #111827 !important;
+        background: transparent !important;
+        font-size: 32px !important;
+        border: none !important;
+        cursor: pointer;
+        z-index: 9999;
+    }
+
+    .navbar {
+        display: none !important;
+    }
+
+    .navbar.active {
+        display: flex !important;
+        flex-direction: column;
+        background: white;
+    }
 }

@@ -82,14 +82,6 @@ alert("Thank you for donating $" + selectedAmount);
 
 });
 
-/* Mobile navigation menu */
-Document.addEventListener("DOMContentLoaded", function(){
-     const menuToggle=document.getElementById("menuToggle");
-     const navLinks=document.querySelector(".nav-links");
-    menuToggle.addEventListener("click",function() {
-           navLinks.classList.toggle("active"); 
-    });
-
   // Close the menu after clicking a navigation link
   navLinks.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', function () {
@@ -134,6 +126,36 @@ document.addEventListener('DOMContentLoaded', function() {
             icon.classList.remove('fa-xmark');
             icon.classList.add('fa-bars');
         }
+    });
+});
+
+const menuToggle = document.getElementById("menu-toggle");
+const navbar = document.getElementById("navbar");
+
+// Open and close mobile menu
+menuToggle.addEventListener("click", function () {
+
+    navbar.classList.toggle("active");
+
+    const isOpen = navbar.classList.contains("active");
+
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+});
+
+// Close menu when a link is clicked
+document.querySelectorAll(".navbar a").forEach(link => {
+    link.addEventListener("click", function () {
+        navbar.classList.remove("active");
+        menuToggle.textContent = "☰";
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
     });
 });
 
