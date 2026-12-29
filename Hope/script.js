@@ -1,4 +1,5 @@
 
+
 document.addEventListener("DOMContentLoaded", function () {
 
     const menuToggle = document.getElementById("menu-toggle");
@@ -6,47 +7,32 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!menuToggle || !navLinks) return;
 
-    menuToggle.addEventListener("click", function (e) {
-        e.stopPropagation();
+    menuToggle.addEventListener("click", function (event) {
 
-        navLinks.classList.toggle("active");
+        event.preventDefault();
 
-        const isOpen = navLinks.classList.contains("active");
+        const open = navLinks.classList.toggle("active");
 
-        menuToggle.textContent = isOpen ? "✕" : "☰";
-        menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.innerHTML = open ? "&times;" : "☰";
 
     });
 
-    // Close menu when a link is clicked
-    navLinks.querySelectorAll("a").forEach(link => {
+    navLinks.querySelectorAll("a").forEach(function (link) {
+
         link.addEventListener("click", function () {
 
             navLinks.classList.remove("active");
-            menuToggle.textContent = "☰";
+
             menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.innerHTML = "☰";
 
         });
-    });
-
-    // Close menu when clicking outside
-    document.addEventListener("click", function (e) {
-
-        if (
-            !navLinks.contains(e.target) &&
-            !menuToggle.contains(e.target)
-        ) {
-            navLinks.classList.remove("active");
-            menuToggle.textContent = "☰";
-            menuToggle.setAttribute("aria-expanded", "false");
-        }
 
     });
 
 });
-
-
-
+document.addEventListener("DOMContentLoaded", function () {
     // =====================================
     // 2. AMOUNT BUTTONS
     // =====================================
@@ -362,3 +348,149 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+// EXISTING WEBSITE JAVASCRIPT
+
+// PROGRAM PHOTO GALLERY JAVASCRIPT
+
+const programPhotos = {
+
+    education: {
+        title: "Education Support",
+        images: [
+            "images/programs/education.jpg",
+            "images/programs/education-2.jpg",
+            "images/programs/education-3.jpg"
+        ]
+    },
+
+    mentorship: {
+        title: "SRHR Mentorship",
+        images: [
+            "images/programs/mentorship.jpg",
+            "images/programs/mentorship-2.jpg",
+            "images/programs/mentorship-3.jpg"
+        ]
+    },
+
+    food: {
+        title: "Food Program",
+        images: [
+            "images/programs/food.jpg",
+            "images/programs/food-2.jpg",
+            "images/programs/food-3.jpg"
+        ]
+    },
+
+    skating: {
+        title: "Skating & Talent Development",
+        images: [
+            "images/programs/skating.jpg",
+            "images/programs/skating-2.jpg",
+            "images/programs/skating-3.jpg"
+        ]
+    }
+
+};
+
+const programModal = document.getElementById("programPhotoModal");
+const modalImage = document.getElementById("programModalImage");
+const modalTitle = document.getElementById("programModalTitle");
+const photoCounter = document.getElementById("programPhotoCounter");
+
+let currentPhotos = [];
+let currentPhotoIndex = 0;
+
+function showProgramPhoto() {
+
+    modalImage.src = currentPhotos[currentPhotoIndex];
+
+    photoCounter.textContent =
+        "Photo " + (currentPhotoIndex + 1) +
+        " of " + currentPhotos.length;
+
+}
+
+document.querySelectorAll(".view-photos").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        const program = this.dataset.program;
+
+        currentPhotos = programPhotos[program].images;
+        currentPhotoIndex = 0;
+
+        modalTitle.textContent = programPhotos[program].title;
+
+        showProgramPhoto();
+
+        programModal.classList.add("active");
+        programModal.setAttribute("aria-hidden", "false");
+
+        document.body.style.overflow = "hidden";
+
+    });
+
+});
+
+
+document.getElementById("nextPhoto").addEventListener("click", function() {
+
+    currentPhotoIndex =
+        (currentPhotoIndex + 1) % currentPhotos.length;
+
+    showProgramPhoto();
+
+});
+
+
+document.getElementById("previousPhoto").addEventListener("click", function() {
+
+    currentPhotoIndex =
+        (currentPhotoIndex - 1 + currentPhotos.length) % currentPhotos.length;
+
+    showProgramPhoto();
+
+});
+
+
+function closeProgramGallery() {
+
+    programModal.classList.remove("active");
+    programModal.setAttribute("aria-hidden", "true");
+
+    document.body.style.overflow = "";
+
+}
+
+
+document.getElementById("programModalClose")
+    .addEventListener("click", closeProgramGallery);
+
+
+programModal.addEventListener("click", function(event) {
+
+    if (event.target === programModal) {
+        closeProgramGallery();
+    }
+
+});
+
+
+document.addEventListener("keydown", function(event) {
+
+    if (!programModal.classList.contains("active")) return;
+
+    if (event.key === "Escape") {
+        closeProgramGallery();
+    }
+
+    if (event.key === "ArrowRight") {
+        document.getElementById("nextPhoto").click();
+    }
+
+    if (event.key === "ArrowLeft") {
+        document.getElementById("previousPhoto").click();
+    }
+
+});
+

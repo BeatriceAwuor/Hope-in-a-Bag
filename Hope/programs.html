@@ -5,207 +5,433 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>About Us | Hope in a Bag</title>
+    <title>Our Programs | Hope in a Bag</title>
 
-    <!-- Main website CSS -->
+    <!-- Existing website styling -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- Programs page styling -->
+    <link rel="stylesheet" href="programs-page.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
 
     <!-- Font Awesome -->
     <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
 
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
 <header class="header">
+
     <nav class="navbar">
+
         <div class="nav-container">
 
+            <!-- LOGO -->
             <a href="index.html" class="logo">
                 <img src="logo.jpg.png" alt="Hope in a Bag Logo">
             </a>
 
-            <button class="menu-toggle" id="menu-toggle"
-                aria-label="Open navigation menu"
-                aria-expanded="false">
-                ☰
-            </button>
+            <!-- MOBILE MENU -->
+            <button class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        onclick="toggleMobileMenu()"
+        aria-label="Open navigation menu"
+        aria-expanded="false">
+    ☰
+</button>
 
+            <!-- NAVIGATION LINKS -->
             <ul class="nav-links" id="nav-links">
-                <li><a href="index.html" class="nav-link">Home</a></li>
-                <li><a href="about.html" class="nav-link">About</a></li>
-                <li><a href="programs.html" class="nav-link active">Programs</a></li>
-                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
-                <li><a href="getinvolved.html" class="nav-link">Get Involved</a></li>
+
+                <li>
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+
+                <li>
+                    <a href="about.html" class="nav-link">About</a>
+                </li>
+
+                <li>
+                    <a href="programs.html" class="nav-link active">Programs</a>
+                </li>
+
+                <li>
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+                </li>
+
+                <li>
+                    <a href="getinvolved.html" class="nav-link">Get Involved</a>
+                </li>
+
             </ul>
 
         </div>
+
     </nav>
+
 </header>
 
 
-          
+<main>
+
 <!-- =====================================================
-     PROGRAMS
+     PROGRAMS INTRODUCTION
 ===================================================== -->
 
+<section class="programs-hero">
 
-<section id="programs" class="programs">
-    <div class="container">
+    <div class="programs-hero-content">
 
-        <div class="section-heading center">
-            <span class="section-tag">WHAT WE DO</span>
+        <span class="section-tag">WHAT WE DO</span>
 
-            <h2>Our <span>Programs</span></h2>
+        <h1>
+            Our <span>Programs</span>
+        </h1>
 
+        <p>
+            We run programs designed to uplift, support and empower
+            vulnerable children and young people in our communities.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PROGRAM PHOTO CARDS
+===================================================== -->
+
+<section class="programs-section">
+
+    <div class="programs-grid">
+
+        <!-- EDUCATION SUPPORT -->
+        <article class="program-card">
+
+            <div class="program-image">
+
+                <img src="images/programs/education.jpg"
+                     alt="Children receiving educational support">
+
+                <span class="program-number">01</span>
+
+            </div>
+
+            <div class="program-card-content">
+
+                <span class="program-category">LEARNING & EDUCATION</span>
+
+                <h2>Education Support</h2>
+
+                <p>
+                    Providing school supplies, learning materials,
+                    tuition assistance and educational support to help
+                    children stay in school and achieve their dreams.
+                </p>
+
+                <div class="program-actions">
+
+                    <button class="program-btn view-photos"
+                        type="button"
+                        data-program="education">
+                        <i class="fa-regular fa-images"></i>
+                        View Photos
+                    </button>
+
+                    <a href="#education-details" class="learn-more">
+                        Learn More
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a href="getinvolved.html"
+                       class="support-program">
+                        Support This Program
+                        <i class="fa-solid fa-heart"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- SRHR MENTORSHIP -->
+        <article class="program-card">
+
+            <div class="program-image">
+
+                <img src="pad3.jpeg"
+                     alt="Young people participating in mentorship">
+
+                <span class="program-number">02</span>
+
+            </div>
+
+            <div class="program-card-content">
+
+                <span class="program-category">MENTORSHIP & WELLNESS</span>
+
+                <h2>SRHR Mentorship</h2>
+
+                <p>
+                    Providing age-appropriate sexual and reproductive
+                    health education through trusted mentors, guidance
+                    and safe spaces.
+                </p>
+
+                <div class="program-actions">
+
+                    <button class="program-btn view-photos"
+                        type="button"
+                        data-program="mentorship">
+                        <i class="fa-regular fa-images"></i>
+                        View Photos
+                    </button>
+
+                    <a href="#mentorship-details" class="learn-more">
+                        Learn More
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a href="getinvolved.html"
+                       class="support-program">
+                        Support This Program
+                        <i class="fa-solid fa-heart"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- FOOD PROGRAM -->
+        <article class="program-card">
+
+            <div class="program-image">
+
+                <img src="images/SUVIA1.jpg"
+                     alt="Food support for children">
+
+                <span class="program-number">03</span>
+
+            </div>
+
+            <div class="program-card-content">
+
+                <span class="program-category">NUTRITION & CARE</span>
+
+                <h2>Food Program</h2>
+
+                <p>
+                    Providing nutritious meals and food donations to
+                    children in need, helping them receive the nourishment
+                    they need to learn and thrive.
+                </p>
+
+                <div class="program-actions">
+
+                    <button class="program-btn view-photos"
+                        type="button"
+                        data-program="food">
+                        <i class="fa-regular fa-images"></i>
+                        View Photos
+                    </button>
+
+                    <a href="#food-details" class="learn-more">
+                        Learn More
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a href="getinvolved.html"
+                       class="support-program">
+                        Support This Program
+                        <i class="fa-solid fa-heart"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     LEARN MORE DETAILS
+===================================================== -->
+
+<section class="program-details-section">
+
+    <div class="program-details-heading">
+
+        <span class="section-tag">OUR WORK</span>
+
+        <h2>Making a Difference <span>Together</span></h2>
+
+        <p>
+            Every program is an opportunity to give a child hope,
+            support and a chance for a brighter future.
+        </p>
+
+    </div>
+
+
+    <div class="program-details" id="education-details">
+
+        <div>
+            <span class="detail-number">PROGRAM 01</span>
+            <h3>Education Support</h3>
             <p>
-                We run programs designed to uplift and empower
-                children in our communities.
+                We help children access education by providing school
+                bags, stationery, books and other essential learning
+                materials. We believe every child deserves the chance
+                to learn and build a better future.
             </p>
         </div>
 
-        <div class="programs-container">
+        <a href="getinvolved.html" class="detail-link">
+            Support Education <i class="fa-solid fa-arrow-right"></i>
+        </a>
 
-            <!-- EDUCATION -->
-            <div class="program-card">
-
-                <div class="program-icon blue">
-                    <i class="fa-solid fa-book-open"></i>
-                </div>
-
-                <h3>Education Support</h3>
-
-                <p>
-                    Providing school supplies, tuition assistance
-                    and tutoring to help children stay in school
-                    and excel.
-                </p>
-
-                <a href="#get-involved" onclick="event.stopPropagation()">
-                    Support this program
-                    <i class="fa-solid fa-arrow-right"></i>
-                </a>
-
-                <button class="view-gallery-btn" type="button"
-        data-gallery="education">
-    <i class="fa-solid fa-images"></i>
-    View photos
-</button>
-            </div>
+    </div>
 
 
-            <!-- SRHR -->
-            <div class="program-card">
+    <div class="program-details" id="mentorship-details">
 
-                <div class="program-icon orange">
-                    <i class="fa-solid fa-heart"></i>
-                </div>
+        <div>
+            <span class="detail-number">PROGRAM 02</span>
+            <h3>SRHR Mentorship</h3>
+            <p>
+                We provide young people with age-appropriate information,
+                mentorship and supportive spaces where they can learn,
+                ask questions and make informed decisions.
+            </p>
+        </div>
 
-                <h3>SRHR Mentorship</h3>
+        <a href="getinvolved.html" class="detail-link">
+            Support Mentorship <i class="fa-solid fa-arrow-right"></i>
+        </a>
 
-                <p>
-                    Age-appropriate sexual and reproductive health
-                    education through trusted mentors and safe spaces.
-                </p>
-
-                <a href="#get-involved" onclick="event.stopPropagation()">
-                    Support this program
-                    <i class="fa-solid fa-arrow-right"></i>
-                </a>
-
-                <button class="view-gallery-btn" type="button"
-        data-gallery="education">
-    <i class="fa-solid fa-images"></i>
-    View photos
-</button>
-            </div>
+    </div>
 
 
-            <!-- LIFE SKILLS -->
-            <div class="program-card">
+    <div class="program-details" id="food-details">
 
-                <div class="program-icon green">
-                    <i class="fa-solid fa-lightbulb"></i>
-                </div>
+        <div>
+            <span class="detail-number">PROGRAM 03</span>
+            <h3>Food Program</h3>
+            <p>
+                Through food donations and community support, we work
+                to provide children with essential nourishment and
+                encourage their wellbeing.
+            </p>
+        </div>
 
-                <h3>Life Skills</h3>
+        <a href="getinvolved.html" class="detail-link">
+            Support Food Program <i class="fa-solid fa-arrow-right"></i>
+        </a>
 
-                <p>
-                    Teaching practical life skills including financial
-                    literacy, communication and leadership.
-                </p>
+    </div>
 
-                <a href="#get-involved" onclick="event.stopPropagation()">
-                    Support this program
-                    <i class="fa-solid fa-arrow-right"></i>
-                </a>
-
-                <button class="view-gallery-btn" type="button"
-        data-gallery="education">
-    <i class="fa-solid fa-images"></i>
-    View photos
-</button>
-            </div>
+</section>
 
 
-            <!-- CHILD MENTORSHIP -->
-            <div class="program-card" >
-                
+<!-- =====================================================
+     PHOTO GALLERY MODAL
+===================================================== -->
 
-                <div class="program-icon yellow">
-                    <i class="fa-solid fa-child"></i>
-                </div>
+<div class="program-photo-modal" id="programPhotoModal"
+     aria-hidden="true">
 
-                <h3>Child Mentorship</h3>
+    <div class="program-photo-modal-content">
 
-                <p>
-                    One-on-one mentoring that builds confidence,
-                    resilience and a positive vision for the future.
-                </p>
+        <button class="program-modal-close"
+                id="programModalClose"
+                type="button"
+                aria-label="Close gallery">
+            &times;
+        </button>
 
-                <a href="#get-involved" onclick="event.stopPropagation()">
-                    Support this program
-                    <i class="fa-solid fa-arrow-right"></i>
-                </a>
+        <span class="section-tag">HOPE IN A BAG</span>
 
-                <button class="view-gallery-btn" type="button"
-        data-gallery="education">
-    <i class="fa-solid fa-images"></i>
-    View photos
-</button>
-            </div>
+        <h2 id="programModalTitle">Program Photos</h2>
 
+        <div class="program-modal-image-wrap">
 
-            <!-- FOOD -->
-            <div class="program-card" >
-                 
-                <div class="program-icon red">
-                    <i class="fa-solid fa-bowl-food"></i>
-                </div>
+            <button type="button" id="previousPhoto"
+                    class="photo-arrow"
+                    aria-label="Previous photo">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
 
-                <h3>Food Program</h3>
+            <img src="" id="programModalImage" alt="Program activity">
 
-                <p>
-                    Providing nutritious meals to children in need,
-                    helping them have the energy and nourishment
-                    to learn and thrive.
-                </p>
-
-                <a href="#get-involved" onclick="event.stopPropagation()">
-                    Support this program
-                    <i class="fa-solid fa-arrow-right"></i>
-                </a>
-
-                <button class="view-gallery-btn" type="button"
-        data-gallery="education">
-    <i class="fa-solid fa-images"></i>
-    View photos
-</button>
-            </div>
+            <button type="button" id="nextPhoto"
+                    class="photo-arrow"
+                    aria-label="Next photo">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
 
         </div>
+
+        <p id="programPhotoCounter"></p>
+
     </div>
-</section>
+
+</div>
+
+</main>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="programs-footer">
+
+    <div class="programs-footer-content">
+
+        <h3>Hope in a Bag</h3>
+
+        <p>
+            Transforming lives through education, support
+            and community empowerment.
+        </p>
+
+        <a href="getinvolved.html">Get Involved</a>
+
+        <p class="copyright">
+            &copy; 2026 Hope in a Bag. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+
+</body>
+</html>
+
  <!-- FOOTER -->
     <footer>
         <div class="container">
