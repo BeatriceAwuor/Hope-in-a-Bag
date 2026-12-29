@@ -1,119 +1,227 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<title>About Us - Hope in a Bag</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- Icons -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>About Us | Hope in a Bag</title>
 
+    <!-- Main website CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
 <body>
 
+<!-- NAVIGATION -->
 <header class="header">
 
-<div class="logo">Hope in a Bag</div>
+    <nav class="navbar">
 
-<nav class="nav">
-<a href="index.html">Home</a>
-<a href="about.html" class="active">About Us</a>
-<a href="programs.html">Programs</a>
-<a href="gallery.html">Gallery</a>
-<a href="donate.html">Donate</a>
-<a href="getinvolved.html">Get Involved</a>
-<a href="reach.html">Reach Us</a>
+        <div class="nav-container">
 
-<a class="donate-btn">Donate</a>
-</nav>
+            <!-- LOGO -->
+            <a href="index.html" class="logo">
+                <img src="logo.jpg.png" alt="Hope in a Bag Logo">
+            </a>
+
+            <!-- HAMBURGER MENU -->
+            <button class="menu-toggle" id="menu-toggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+                ☰
+            </button>
+
+            <!-- NAVIGATION LINKS -->
+            <ul class="nav-links" id="nav-links">
+
+                <li>
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+
+                <li>
+                    <a href="about.html" class="nav-link active">About</a>
+                </li>
+
+                <li>
+                    <a href="programs.html" class="nav-link">Programs</a>
+                </li>
+
+                <li>
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+                </li>
+
+                <li>
+                    <a href="getinvolved.html" class="nav-link">Get Involved</a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </nav>
 
 </header>
 
 
-<section class="about">
-
-<h1>About Us</h1>
-
-<p class="about-text">
-At Hope in a Bag, we believe that every child deserves the opportunity to learn and grow.
-Our mission is to provide orphans and vulnerable children across Kenya with the
-educational tools they need to build a brighter future.
-</p>
-
-<p class="about-text">
-Through your generous donations, we supply school bags filled with essential
-items: notebooks, pens, pencils, textbooks, and other learning materials.
-Education is the key to breaking the cycle of poverty, and with your support,
-we can ensure that no child is left behind. Join us in making a difference—
-one bag at a time.
-</p>
+            
 
 
-<div class="values">
+    <!-- ABOUT US PAGE -->
+    <section id="about" class="about">
 
-<div class="value-card">
+        <div class="container about-container">
 
-<div class="icon">
-<i class="fa-regular fa-heart"></i>
-</div>
+            <!-- IMAGE -->
+            <div class="about-image">
 
-<h3>Compassion</h3>
+                <img src="images/SUVIA1.jpg"
+                     alt="Hope in a Bag community support">
 
-<p>
-We lead with love and empathy in every interaction with the children we serve.
-</p>
+                <div class="about-badge">
 
-</div>
+                    <strong>One Bag</strong>
 
+                    <span>One Child. One Future.</span>
 
-<div class="value-card">
+                </div>
 
-<div class="icon">
-<i class="fa-solid fa-bullseye"></i>
-</div>
-
-<h3>Mission</h3>
-
-<p>
-Empowering vulnerable children through essential educational resources.
-</p>
-
-</div>
+            </div>
 
 
-<div class="value-card">
+            <!-- CONTENT -->
+            <div class="about-content">
 
-<div class="icon">
-<i class="fa-regular fa-eye"></i>
-</div>
+                <span class="section-tag">
+                    ABOUT US
+                </span>
 
-<h3>Vision</h3>
+                <h2>
+                    Building Hope,
+                    <span>One Child at a Time.</span>
+                </h2>
 
-<p>
-A world where every child has access to education and mentorship.
-</p>
+                <p>
+                    At Hope in a Bag, we believe that every child deserves
+                    the opportunity to learn, grow and eat. Our mission is to
+                    provide orphans and vulnerable children across Kenya
+                    with the educational tools they need to build a
+                    brighter future.
+                </p>
 
-</div>
+                <p>
+                    Through generous donations, we supply school bags filled
+                    with essential items including notebooks, pens, pencils,
+                    textbooks and other learning materials.
+                </p>
+
+                <p>
+                    Education is the key to breaking the cycle of poverty,
+                    and together we can ensure that no child is left behind.
+                </p>
 
 
-<div class="value-card">
+                <!-- VALUES -->
+                <div class="values-grid">
 
-<div class="icon">
-<i class="fa-regular fa-star"></i>
-</div>
+                    <div class="value-card">
 
-<h3>Integrity</h3>
+                        <div class="value-icon">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
 
-<p>
-Transparency and accountability guide everything we do.
-</p>
+                        <div>
+                            <h3>Compassion</h3>
 
-</div>
+                            <p>
+                                We lead with love and empathy in every
+                                interaction with the children we serve.
+                            </p>
+                        </div>
 
-</div>
+                    </div>
 
-</section>
+
+                    <div class="value-card">
+
+                        <div class="value-icon">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+
+                        <div>
+                            <h3>Mission</h3>
+
+                            <p>
+                                To empower vulnerable children and adolescents through the
+                                provision of educational materials,
+                                nutritional support, and reproductive health resources.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="value-card">
+
+                        <div class="value-icon">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+
+                        <div>
+                            <h3>Vision</h3>
+
+                            <p>
+                                A community where every child and youth has access to
+                                basic needs, quality education,
+                                and comprehensive health information to reach their full potential.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="value-card">
+
+                        <div class="value-icon">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+
+                        <div>
+                            <h3>Integrity</h3>
+
+                            <p>
+                                Transparency and accountability guide
+                                everything we do.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>
+                &copy; 2026 Hope in a Bag. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+
+    <script src="script.js"></script>
 
 </body>
 </html>

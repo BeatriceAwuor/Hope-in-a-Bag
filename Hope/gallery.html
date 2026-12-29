@@ -1,48 +1,145 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-<title>Hope in a Bag</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | Hope in a Bag</title>
+
+    <!-- Main website CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
 <body>
+
+    
 <header class="header">
+    <nav class="navbar">
+        <div class="nav-container">
 
-<div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="logo.jpg.png" alt="Hope in a Bag Logo">
+            </a>
 
-<div class="logo">Hope in a Bag</div>
+            <button class="menu-toggle" id="menu-toggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+                ☰
+            </button>
 
-<nav class="nav">
-<a href="index.html">Home</a>
-<a href="about.html">About Us</a>
-<a href="programs.html">Programs</a>
-<a href="gallery.html">Gallery</a>
-<a href="donate.html">Donate</a>
-<a href="getinvolved.html">Get Involved</a>
-<a href="reach.html">Reach Us</a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="programs.html" class="nav-link">Programs</a></li>
+                <li><a href="gallery.html" class="nav-link active">Gallery</a></li>
+                <li><a href="getinvolved.html" class="nav-link">Get Involved</a></li>
+            </ul>
 
-<a class="donate-btn">Donate</a>
-<a href="donate.html" class="sticky-donate">Donate</a>
-
-</nav>
-
-</div>
-
+        </div>
+    </nav>
 </header>
-<section class="gallery-section">
+    <!-- =========================
+     PHOTO GALLERY
+========================= -->
+<section id="gallery" class="gallery">
+    <div class="container">
 
-<h2>Our Gallery</h2>
+        <div class="section-heading center">
+            <span class="section-tag">OUR JOURNEY</span>
 
-<div class="gallery-grid">
+            <h2>
+                Moments That
+                <span>Matter</span>
+            </h2>
 
-<img src="images/SUVIA1.jpg" class="gallery-img">
-<img src="images/SUVIA4.jpg" class="gallery-img">
+            <p>
+                Explore the moments, activities and smiles that
+                make our work meaningful at Hope in a Bag.
+            </p>
+        </div>
 
-</div>
+        <div class="gallery-grid">
 
+            <!-- IMAGE 1 -->
+            <div class="gallery-item">
+                <img src="images/SUVIA1.jpg"
+                     alt="Hope in a Bag community outreach">
+                  <div class="gallery-caption">
+        <h3>Community Activities</h3>
+        <p>Children sharing joyful moments and building friendships.</p>
+    </div>
+            </div>
+
+            <!-- IMAGE 2 -->
+            <div class="gallery-item">
+                <img src="images/SUVIA4.jpg"
+                     alt="Children participating in community activities">
+                <div class="gallery-overlay">
+                    <h3>Children and Community</h3>
+                    <p>Creating brighter futures together.</p>
+                </div>
+            </div>
+
+            <!-- IMAGE 3 -->
+            <div class="gallery-item">
+                <img src="pic2.jpeg"
+                     alt="Hope in a Bag community activities">
+                <div class="gallery-overlay">
+                    <h3>Community Activities</h3>
+                    <p>Bringing children together.</p>
+                </div>
+            </div>
+
+            <!-- IMAGE 4 -->
+            <div class="gallery-item">
+                <img src="pic3.jpeg"
+                     alt="Children enjoying activities together">
+                <div class="gallery-overlay">
+                    <h3>Children and Community</h3>
+                    <p>Creating happy memories together by having fun with games.</p>
+                </div>
+            </div>
+
+            <!-- IMAGE 5 -->
+            <div class="gallery-item">
+                <img src="pic5.jpeg"
+                     alt="Hope in a Bag outreach program">
+                <div class="gallery-overlay">
+                    <h3>Community Outreach</h3>
+                    <p>We say meals bring children together.</p>
+                </div>
+            </div>
+
+            <!-- IMAGE 6 -->
+            <div class="gallery-item">
+                <img src="pic6.jpeg"
+                     alt="Hope in a Bag program activities">
+                <div class="gallery-overlay">
+                    <h3>Our Programs</h3>
+                    <p>Building brighter futures together.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
 </section>
+<!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>
+                &copy; 2026 Hope in a Bag. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
 
-<div class="lightbox" id="lightbox">
-<img id="lightbox-img">
-</div>
+
+    <script src="script.js"></script>
+
 </body>
+</html>

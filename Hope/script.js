@@ -161,3 +161,204 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+
+
+// ======================================
+// HOPE IN A BAG - PROGRAM PHOTO GALLERIES
+// ======================================
+
+// ADD AS MANY PHOTOS AS YOU WANT BELOW
+
+const programGalleryData = {
+
+    education: {
+        title: "Education Support",
+        description: "Helping children access education and build a brighter future.",
+        images: [
+            "images/programs/education/education1.jpg",
+            "images/programs/education/education2.jpg",
+            "images/programs/education/education3.jpg",
+            "images/programs/education/education4.jpg",
+            "images/programs/education/education5.jpg"
+        ]
+    },
+
+    srhr: {
+        title: "SRHR Mentorship",
+        description: "Creating safe spaces for learning and empowerment.",
+        images: [
+            "images/programs/srhr/srhr1.jpg",
+            "images/programs/srhr/srhr2.jpg",
+            "images/programs/srhr/srhr3.jpg"
+        ]
+    },
+
+    "life-skills": {
+        title: "Life Skills",
+        description: "Equipping children with practical skills for everyday life.",
+        images: [
+            "images/programs/life-skills/life1.jpg",
+            "images/programs/life-skills/life2.jpg",
+            "images/programs/life-skills/life3.jpg"
+        ]
+    },
+
+    "child-mentorship": {
+        title: "Child Mentorship",
+        description: "Building confidence, resilience and positive relationships.",
+        images: [
+            "images/programs/child-mentorship/child1.jpg",
+            "images/programs/child-mentorship/child2.jpg",
+            "images/programs/child-mentorship/child3.jpg"
+        ]
+    },
+
+    food: {
+        title: "Food Program",
+        description: "Sharing food, care and nourishment with children in need.",
+        images: [
+            "images/programs/food/food1.jpg",
+            "images/programs/food/food2.jpg",
+            "images/programs/food/food3.jpg"
+        ]
+    }
+
+};
+
+
+// ======================================
+// GALLERY ELEMENTS
+// ======================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const modal = document.getElementById("programGallery");
+    const title = document.getElementById("galleryTitle");
+    const description = document.getElementById("galleryDescription");
+    const gallery = document.getElementById("galleryImages");
+
+    const lightbox = document.getElementById("photoLightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+
+    const closeGalleryBtn = document.getElementById("closeGallery");
+    const closeLightboxBtn = document.getElementById("closeLightbox");
+
+
+    // OPEN PROGRAM GALLERY
+
+    function openGallery(program) {
+
+        const data = programGalleryData[program];
+
+        if (!data || !modal) return;
+
+        title.textContent = data.title;
+        description.textContent = data.description;
+
+        gallery.innerHTML = "";
+
+        if (data.images.length === 0) {
+            gallery.textContent = "Photos will be added soon.";
+        }
+
+        data.images.forEach((imagePath, index) => {
+
+            const image = document.createElement("img");
+
+            image.src = imagePath;
+            image.alt = data.title + " photo " + (index + 1);
+            image.loading = "lazy";
+
+            image.onerror = function () {
+                this.alt = "Image could not be loaded: " + imagePath;
+                this.style.display = "none";
+                console.error("Image not found:", imagePath);
+            };
+
+            image.addEventListener("click", function () {
+                lightboxImage.src = imagePath;
+                lightboxImage.alt = data.title;
+                lightbox.classList.add("active");
+            });
+
+            gallery.appendChild(image);
+
+        });
+
+        modal.classList.add("active");
+        document.body.style.overflow = "hidden";
+    }
+
+
+    // VIEW PHOTOS BUTTONS
+
+    document.addEventListener("click", function (event) {
+
+        const button = event.target.closest(".view-gallery-btn");
+
+        if (!button) return;
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        const program = button.dataset.gallery;
+
+        openGallery(program);
+
+    });
+
+
+    // CLOSE GALLERY
+
+    function closeGallery() {
+
+        modal.classList.remove("active");
+        document.body.style.overflow = "";
+
+    }
+
+    closeGalleryBtn.addEventListener("click", closeGallery);
+
+    modal.addEventListener("click", function (event) {
+
+        if (event.target === modal) {
+            closeGallery();
+        }
+
+    });
+
+
+    // CLOSE FULL SIZE IMAGE
+
+    function closeLightbox() {
+
+        lightbox.classList.remove("active");
+        lightboxImage.src = "";
+
+    }
+
+    closeLightboxBtn.addEventListener("click", closeLightbox);
+
+    lightbox.addEventListener("click", function (event) {
+
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+
+    });
+
+
+    // ESCAPE KEY
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+
+            closeLightbox();
+            closeGallery();
+
+        }
+
+    });
+
+});

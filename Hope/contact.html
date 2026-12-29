@@ -1,43 +1,346 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-<title>Hope in a Bag</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | Hope in a Bag</title>
+
+    <!-- Main website CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
 <body>
+
+   
+<!-- NAVIGATION -->
 <header class="header">
 
-<div class="container header-container">
+    <nav class="navbar">
 
-<div class="logo">Hope in a Bag</div>
+        <div class="nav-container">
 
-<nav class="nav">
-<a href="index.html">Home</a>
-<a href="about.html">About Us</a>
-<a href="programs.html">Programs</a>
-<a href="gallery.html">Gallery</a>
-<a href="donate.html">Donate</a>
-<a href="getinvolved.html">Get Involved</a>
-<a href="reach.html">Reach Us</a>
+            <!-- LOGO -->
+            <a href="index.html" class="logo">
+                <img src="logo.jpg.png" alt="Hope in a Bag Logo">
+            </a>
 
-<a class="donate-btn">Donate</a>
-<a href="donate.html" class="sticky-donate">Donate</a>
+            <!-- HAMBURGER MENU -->
+            <button class="menu-toggle" id="menu-toggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+                ☰
+            </button>
 
-</nav>
+            <!-- NAVIGATION LINKS -->
+            <ul class="nav-links" id="nav-links">
+
+                <li>
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+
+                <li>
+                    <a href="about.html" class="nav-link active">About</a>
+                </li>
+
+                <li>
+                    <a href="programs.html" class="nav-link">Programs</a>
+                </li>
+
+                <li>
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+                </li>
+
+                <li>
+                    <a href="getinvolved.html" class="nav-link">Get Involved</a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </nav>
+
+</header>
+
+    <!-- =====================================================
+     CONTACT
+===================================================== -->
+
+<section id="contact" class="contact">
+
+    <div class="container">
+
+        <div class="section-heading center">
+
+            <span class="section-tag">
+                CONTACT US
+            </span>
+
+            <h2>
+                We'd Love to
+                <span>Hear From You</span>
+            </h2>
+
+            <p>
+                Have a question, want to volunteer or partner with us?
+                Get in touch with our team.
+            </p>
+
+        </div>
+
+
+        <div class="contact-container">
+
+
+            <!-- CONTACT INFORMATION -->
+
+            <div class="contact-info">
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <div>
+                        <h4>Location</h4>
+                        <p>Nairobi, Kenya</p>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+
+                    <div>
+                        <h4>Email</h4>
+                        <p>
+                            hopeinabag08@gmail.com
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+
+                    <div>
+                        <h4>Phone</h4>
+                        <p>
+                            +254 793889265
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- SOCIAL MEDIA -->
+
+                <div class="social-links">
+
+                    <a href="https://www.linkedin.com/in/felix-otieno-44854b22/"
+                       target="_blank"
+                       aria-label="LinkedIn">
+
+                        <i class="fa-brands fa-linkedin-in"></i>
+
+                    </a>
+
+
+                    <a href="https://www.instagram.com/hope_inabag"
+                       target="_blank"
+                       aria-label="Instagram">
+
+                        <i class="fa-brands fa-instagram"></i>
+
+                    </a>
+
+
+                    <a href="https://x.com/FelixOt87547470"
+                       target="_blank"
+                       aria-label="X">
+
+                        <i class="fa-brands fa-x-twitter"></i>
+
+                    </a>
+                    <a href="https://www.facebook.com/people/Hope-in-a-Bag/61594602633631/"
+                       target="_blank"
+                      aria-label="Facebook">
+
+                       <i class="fa-brands fa-facebook-f"></i>
+                     </a>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTACT FORM -->
+
+     <form class="contact-form" action="https://formsubmit.co/hopeinabag08@gmail.com" method="POST">
+
+  <!-- Stop spam -->
+  <input type="hidden" name="_captcha" value="false">
+  <!-- Redirect to your thank you page -->
+  <input type="hidden" name="_next" value="https://hope-in-a-bag.netlify.app/thank-you.html">
+  <!-- Subject of email -->
+  <input type="hidden" name="_subject" value="New Message from Hope in a Bag Website!">
+
+  <div class="form-row">
+      <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" name="name" placeholder="Your name" required>
+      </div>
+      <div class="form-group">
+          <label>Your Email</label>
+          <input type="email" name="email" placeholder="Your email" required>
+      </div>
+  </div>
+
+  <div class="form-group">
+      <label>Subject</label>
+      <input type="text" name="subject" placeholder="How can we help?" required>
+  </div>
+
+  <div class="form-group">
+      <label>Your Message</label>
+      <textarea name="message" rows="6" placeholder="Write your message here..." required></textarea>
+  </div>
+
+  <button type="submit" class="send-btn">
+      Send Message <i class="fa-solid fa-paper-plane"></i>
+  </button>
+
+</form>
+</section>
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- ABOUT -->
+        <div class="footer-column footer-about">
+        <div class="footer-brand">
+    <img src="logo.jpg.jpeg" alt="Hope in a Bag Logo">
+
+</div>
+            <h3>
+                Hope in a <span>Bag</span>
+            </h3>
+
+            <p>
+                Transforming lives through education,
+                support and community empowerment.
+            </p>
+
+            
+<div class="footer-social">
+
+    <a href="https://www.linkedin.com/in/felix-otieno-44854b22b/"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="LinkedIn">
+        <i class="fa-brands fa-linkedin-in"></i>
+    </a>
+
+    <a href="https://www.instagram.com/hope_inabag/"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
+
+    <a href="https://x.com/FelixOt87547470"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="X">
+        <i class="fa-brands fa-x-twitter"></i>
+    </a>
+
+    <a href="https://www.facebook.com/people/Hope-in-a-Bag/61594602633631/"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Facebook">
+        <i class="fa-brands fa-facebook-f"></i>
+    </a>
 
 </div>
 
-</header>
-<form action="https://formspree.io/f/xyzzabcd" method="POST" class="contact-form">
+        </div>
 
-<input type="text" name="name" placeholder="Your Name" required>
 
-<input type="email" name="email" placeholder="Your Email" required>
+        <!-- QUICK LINKS -->
+        <div class="footer-column">
 
-<textarea name="message" placeholder="Your Message" required></textarea>
+            <h3>Quick Links</h3>
 
-<button type="submit">Send Message</button>
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#programs">Programs</a>
+            <a href="#impact">Our Impact</a>
+            <a href="#gallery">Gallery</a>
 
-</form>
+        </div>
+
+
+        <!-- GET INVOLVED -->
+        <div class="footer-column">
+
+            <h3>Get Involved</h3>
+
+            <a href="#volunteer">Volunteer</a>
+            <a href="#donate">Donate</a>
+            <a href="#supporters">Partner With Us</a>
+
+        </div>
+
+
+        <!-- CONTACT -->
+        <div class="footer-column">
+
+            <h3>Contact</h3>
+
+            <p>Nairobi, Kenya</p>
+
+            <p>
+                hopeinabag08@gmail.com
+            </p>
+
+            <p>
+                +254 793889265
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 Hope in a Bag. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
 </body>
+</html>

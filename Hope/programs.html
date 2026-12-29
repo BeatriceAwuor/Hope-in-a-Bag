@@ -1,56 +1,222 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-<title>Hope in a Bag</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | Hope in a Bag</title>
+
+    <!-- Main website CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
 <body>
-    <header class="header">
 
-<div class="container header-container">
+<header class="header">
+    <nav class="navbar">
+        <div class="nav-container">
 
-<div class="logo">Hope in a Bag</div>
+            <a href="index.html" class="logo">
+                <img src="logo.jpg.png" alt="Hope in a Bag Logo">
+            </a>
 
-<nav class="nav">
-<a href="index.html">Home</a>
-<a href="about.html">About Us</a>
-<a href="programs.html">Programs</a>
-<a href="gallery.html">Gallery</a>
-<a href="donate.html">Donate</a>
-<a href="getinvolved.html">Get Involved</a>
-<a href="reach.html">Reach Us</a>
+            <button class="menu-toggle" id="menu-toggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+                ☰
+            </button>
 
-<a class="donate-btn">Donate</a>
-<a href="donate.html" class="sticky-donate">Donate</a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="programs.html" class="nav-link active">Programs</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="getinvolved.html" class="nav-link">Get Involved</a></li>
+            </ul>
 
-</nav>
-
-</div>
-
+        </div>
+    </nav>
 </header>
-<div class="program-grid">
 
-<div class="program-card">
-<h3>Education Support</h3>
-<p>Providing school supplies, tuition assistance, and tutoring.</p>
-</div>
 
-<div class="program-card">
-<h3>SRHR Mentorship</h3>
-<p>Sexual and reproductive health education.</p>
-</div>
+          
+<!-- =====================================================
+     PROGRAMS
+===================================================== -->
 
-<div class="program-card">
-<h3>Life Skills</h3>
-<p>Teaching leadership, communication and financial literacy.</p>
-</div>
 
-<div class="program-card">
-<h3>Child Mentorship</h3>
-<p>One-on-one mentoring to build confidence.</p>
-</div>
+<section id="programs" class="programs">
+    <div class="container">
 
-</div>
+        <div class="section-heading center">
+            <span class="section-tag">WHAT WE DO</span>
+
+            <h2>Our <span>Programs</span></h2>
+
+            <p>
+                We run programs designed to uplift and empower
+                children in our communities.
+            </p>
+        </div>
+
+        <div class="programs-container">
+
+            <!-- EDUCATION -->
+            <div class="program-card">
+
+                <div class="program-icon blue">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+
+                <h3>Education Support</h3>
+
+                <p>
+                    Providing school supplies, tuition assistance
+                    and tutoring to help children stay in school
+                    and excel.
+                </p>
+
+                <a href="#get-involved" onclick="event.stopPropagation()">
+                    Support this program
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <button class="view-gallery-btn" type="button"
+        data-gallery="education">
+    <i class="fa-solid fa-images"></i>
+    View photos
+</button>
+            </div>
+
+
+            <!-- SRHR -->
+            <div class="program-card">
+
+                <div class="program-icon orange">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+
+                <h3>SRHR Mentorship</h3>
+
+                <p>
+                    Age-appropriate sexual and reproductive health
+                    education through trusted mentors and safe spaces.
+                </p>
+
+                <a href="#get-involved" onclick="event.stopPropagation()">
+                    Support this program
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <button class="view-gallery-btn" type="button"
+        data-gallery="education">
+    <i class="fa-solid fa-images"></i>
+    View photos
+</button>
+            </div>
+
+
+            <!-- LIFE SKILLS -->
+            <div class="program-card">
+
+                <div class="program-icon green">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </div>
+
+                <h3>Life Skills</h3>
+
+                <p>
+                    Teaching practical life skills including financial
+                    literacy, communication and leadership.
+                </p>
+
+                <a href="#get-involved" onclick="event.stopPropagation()">
+                    Support this program
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <button class="view-gallery-btn" type="button"
+        data-gallery="education">
+    <i class="fa-solid fa-images"></i>
+    View photos
+</button>
+            </div>
+
+
+            <!-- CHILD MENTORSHIP -->
+            <div class="program-card" >
+                
+
+                <div class="program-icon yellow">
+                    <i class="fa-solid fa-child"></i>
+                </div>
+
+                <h3>Child Mentorship</h3>
+
+                <p>
+                    One-on-one mentoring that builds confidence,
+                    resilience and a positive vision for the future.
+                </p>
+
+                <a href="#get-involved" onclick="event.stopPropagation()">
+                    Support this program
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <button class="view-gallery-btn" type="button"
+        data-gallery="education">
+    <i class="fa-solid fa-images"></i>
+    View photos
+</button>
+            </div>
+
+
+            <!-- FOOD -->
+            <div class="program-card" >
+                 
+                <div class="program-icon red">
+                    <i class="fa-solid fa-bowl-food"></i>
+                </div>
+
+                <h3>Food Program</h3>
+
+                <p>
+                    Providing nutritious meals to children in need,
+                    helping them have the energy and nourishment
+                    to learn and thrive.
+                </p>
+
+                <a href="#get-involved" onclick="event.stopPropagation()">
+                    Support this program
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <button class="view-gallery-btn" type="button"
+        data-gallery="education">
+    <i class="fa-solid fa-images"></i>
+    View photos
+</button>
+            </div>
+
+        </div>
+    </div>
+</section>
+ <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>
+                &copy; 2026 Hope in a Bag. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+
+    <script src="script.js"></script>
+
 </body>
+</html>
